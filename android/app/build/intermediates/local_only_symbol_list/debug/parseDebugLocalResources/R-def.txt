@@ -1,0 +1,25 @@
+R_DEF: Internal format may change without notice
+local
+color ic_launcher_background
+drawable ic_launcher_foreground
+mipmap ic_launcher
+string app_name
+string benchmark_result
+string cancel
+string connected_to
+string connecting
+string disconnect
+string eta_format
+string files_progress
+string find_devices
+string notification_channel_desc
+string notification_channel_name
+string retry
+string run_benchmark
+string scan_qr
+string searching
+string send_files
+string send_folder
+string service_type
+string transfer_progress
+style Theme.SwiftDrop

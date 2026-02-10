@@ -1,0 +1,14 @@
+/Users/akhil/Desktop/Share/target/aarch64-linux-android/release/deps/thiserror-53ccb5f2ccdca70f.d: /Users/akhil/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/lib.rs /Users/akhil/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/aserror.rs /Users/akhil/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/display.rs /Users/akhil/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/var.rs /Users/akhil/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/private.rs /Users/akhil/Desktop/Share/target/aarch64-linux-android/release/build/thiserror-38bfb9bfd7b20dc6/out/private.rs
+
+/Users/akhil/Desktop/Share/target/aarch64-linux-android/release/deps/libthiserror-53ccb5f2ccdca70f.rlib: /Users/akhil/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/lib.rs /Users/akhil/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/aserror.rs /Users/akhil/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/display.rs /Users/akhil/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/var.rs /Users/akhil/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/private.rs /Users/akhil/Desktop/Share/target/aarch64-linux-android/release/build/thiserror-38bfb9bfd7b20dc6/out/private.rs
+
+/Users/akhil/Desktop/Share/target/aarch64-linux-android/release/deps/libthiserror-53ccb5f2ccdca70f.rmeta: /Users/akhil/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/lib.rs /Users/akhil/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/aserror.rs /Users/akhil/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/display.rs /Users/akhil/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/var.rs /Users/akhil/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/private.rs /Users/akhil/Desktop/Share/target/aarch64-linux-android/release/build/thiserror-38bfb9bfd7b20dc6/out/private.rs
+
+/Users/akhil/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/lib.rs:
+/Users/akhil/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/aserror.rs:
+/Users/akhil/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/display.rs:
+/Users/akhil/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/var.rs:
+/Users/akhil/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.18/src/private.rs:
+/Users/akhil/Desktop/Share/target/aarch64-linux-android/release/build/thiserror-38bfb9bfd7b20dc6/out/private.rs:
+
+# env-dep:OUT_DIR=/Users/akhil/Desktop/Share/target/aarch64-linux-android/release/build/thiserror-38bfb9bfd7b20dc6/out

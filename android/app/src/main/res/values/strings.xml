@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SwiftDrop</string>
+    <string name="service_type">_swiftdrop._tcp.</string>
+    <string name="send_files">Send Files</string>
+    <string name="send_folder">Send Folder</string>
+    <string name="find_devices">Find Devices</string>
+    <string name="scan_qr">Scan QR Code</string>
+    <string name="run_benchmark">Run Benchmark</string>
+    <string name="cancel">Cancel</string>
+    <string name="retry">Retry</string>
+    <string name="disconnect">Disconnect</string>
+    <string name="searching">Searching for devices…</string>
+    <string name="connecting">Connecting…</string>
+    <string name="connected_to">Connected to %s</string>
+    <string name="transfer_progress">%1$s / %2$s · %3$.1f Mbps</string>
+    <string name="eta_format">ETA: %s</string>
+    <string name="files_progress">Files: %1$d/%2$d</string>
+    <string name="benchmark_result">Benchmark Result</string>
+    <string name="notification_channel_name">File Transfer</string>
+    <string name="notification_channel_desc">Active file transfer progress</string>
+</resources>

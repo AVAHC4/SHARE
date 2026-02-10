@@ -1,0 +1,58 @@
+{
+  "expo": {
+    "name": "SwiftDrop",
+    "slug": "swiftdrop",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "swiftdrop",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0A0A0F"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.swiftdrop.mobile",
+      "infoPlist": {
+        "NSCameraUsageDescription": "SwiftDrop uses the camera to scan QR codes for pairing devices.",
+        "NSLocalNetworkUsageDescription": "SwiftDrop discovers nearby devices on your local network for file transfers.",
+        "NSBonjourServices": ["_swiftdrop._tcp"]
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0A0A0F"
+      },
+      "package": "com.swiftdrop.mobile",
+      "permissions": [
+        "CAMERA",
+        "ACCESS_NETWORK_STATE",
+        "ACCESS_WIFI_STATE",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-camera",
+        { "cameraPermission": "SwiftDrop needs camera access to scan QR pairing codes." }
+      ],
+      [
+        "@sentry/react-native/expo",
+        {
+          "organization": "swiftdrop",
+          "project": "swiftdrop-mobile"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

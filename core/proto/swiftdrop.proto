@@ -1,0 +1,187 @@
+syntax = "proto3";
+package swiftdrop;
+
+// Top-level control message wrapper
+message ControlMessage {
+  uint64 sequence = 1;
+  uint64 timestamp = 2;
+  bytes nonce = 3;
+  bytes hmac = 4;
+
+  oneof payload {
+    PairingRequest pairing_request = 10;
+    PairingResponse pairing_response = 11;
+    SessionStart session_start = 12;
+    SessionAccept session_accept = 13;
+    TransferRequest transfer_request = 14;
+    TransferResponse transfer_response = 15;
+    ChunkAck chunk_ack = 16;
+    TransferComplete transfer_complete = 17;
+    TransferVerified transfer_verified = 18;
+    CancelTransfer cancel_transfer = 19;
+    SessionEnd session_end = 20;
+    StatsReport stats_report = 21;
+    ErrorMsg error = 22;
+    Ping ping = 30;
+    Pong pong = 31;
+    BenchmarkRequest benchmark_request = 40;
+    BenchmarkResult benchmark_result = 41;
+  }
+}
+
+message PairingRequest {
+  uint32 version = 1;
+  string device_id = 2;
+  string device_name = 3;
+  bytes public_key = 4;
+  bytes auth_proof = 5;
+  bytes nonce = 6;
+  uint64 timestamp = 7;
+}
+
+message PairingResponse {
+  uint32 version = 1;
+  string device_id = 2;
+  string device_name = 3;
+  bytes auth_proof = 4;
+  bytes nonce = 5;
+  bytes session_id = 6;
+  bool accepted = 7;
+  string reject_reason = 8;
+}
+
+message SessionStart {
+  bytes session_id = 1;
+  string device_name = 2;
+  uint32 protocol_version = 3;
+  repeated string capabilities = 4;
+}
+
+message SessionAccept {
+  bytes session_id = 1;
+  repeated string capabilities = 2;
+}
+
+message FileEntry {
+  string relative_path = 1;
+  FileType file_type = 2;
+  uint64 size = 3;
+  int64 mtime_ms = 4;
+  uint32 permissions = 5;
+  uint32 chunk_size = 6;
+  uint32 chunk_count = 7;
+  bytes blake3_hash = 8;
+}
+
+enum FileType {
+  FILE = 0;
+  DIRECTORY = 1;
+  SYMLINK = 2;
+}
+
+message TransferRequest {
+  bytes transfer_id = 1;
+  uint64 total_size = 2;
+  uint32 total_files = 3;
+  uint32 total_dirs = 4;
+  repeated FileEntry entries = 5;
+  bool resume_supported = 6;
+}
+
+message TransferResponse {
+  bytes transfer_id = 1;
+  bool accepted = 2;
+  string reject_reason = 3;
+  repeated FileResumeInfo resume_info = 4;
+}
+
+message FileResumeInfo {
+  string relative_path = 1;
+  bytes chunks_bitmap = 2;
+  uint64 bytes_received = 3;
+}
+
+message ChunkAck {
+  bytes transfer_id = 1;
+  repeated ChunkRef chunks = 2;
+}
+
+message ChunkRef {
+  uint32 file_index = 1;
+  uint32 chunk_index = 2;
+  bool valid = 3;
+}
+
+message TransferComplete {
+  bytes transfer_id = 1;
+  uint64 total_bytes = 2;
+  uint64 duration_ms = 3;
+  bytes bundle_hash = 4;
+}
+
+message TransferVerified {
+  bytes transfer_id = 1;
+  bool all_valid = 2;
+  repeated string failed_files = 3;
+}
+
+message CancelTransfer {
+  bytes transfer_id = 1;
+  string reason = 2;
+}
+
+message SessionEnd {
+  bytes session_id = 1;
+  string reason = 2;
+}
+
+message StatsReport {
+  uint64 bytes_sent = 1;
+  uint64 bytes_received = 2;
+  double throughput_mbps = 3;
+  double rtt_ms = 4;
+  double loss_percent = 5;
+  double cpu_percent = 6;
+  double disk_write_mbps = 7;
+  uint32 active_streams = 8;
+}
+
+message ErrorMsg {
+  uint32 code = 1;
+  string message = 2;
+  bool fatal = 3;
+}
+
+message Ping {
+  uint64 timestamp = 1;
+}
+
+message Pong {
+  uint64 echo_timestamp = 1;
+  uint64 server_timestamp = 2;
+}
+
+message BenchmarkRequest {
+  BenchmarkMode mode = 1;
+  uint64 data_size = 2;
+  string profile = 3;
+}
+
+enum BenchmarkMode {
+  RAW_THROUGHPUT = 0;
+  FILE_REALISM = 1;
+}
+
+message BenchmarkResult {
+  BenchmarkMode mode = 1;
+  uint64 data_size = 2;
+  double duration_secs = 3;
+  double throughput_mbps = 4;
+  double rtt_p50_ms = 5;
+  double rtt_p99_ms = 6;
+  double loss_percent = 7;
+  double cpu_sender = 8;
+  double cpu_receiver = 9;
+  uint32 files_transferred = 10;
+  double files_per_sec = 11;
+}

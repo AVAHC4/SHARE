@@ -1,0 +1,5 @@
+module CSwiftDropCore {
+    header "include/swiftdrop_core.h"
+    link "swiftdrop_core"
+    export *
+}
